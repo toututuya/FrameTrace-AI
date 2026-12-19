@@ -1,4 +1,6 @@
-<h1 align="center">DOVideo-AI</h1>
+<h1 align="center">FrameTrace AI</h1>
+
+> FrameTrace AI 是 [Xiaoc7r/DOVideo-AI](https://github.com/Xiaoc7r/DOVideo-AI) 的改名 fork。原作者 Majst 的版权声明和 MIT 许可证保留在 [LICENSE](./LICENSE)。
 
 <p align="center">
   <strong>面向长视频内容理解的 Video Agent</strong><br>
