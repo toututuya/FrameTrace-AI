@@ -361,6 +361,13 @@
                   </button>
                 </div>
               </div>
+              <EvidenceReview
+                v-if="sidebar.content"
+                :content="sidebar.content"
+                :scope="evidenceReviewScope"
+                :title="sidebar.title"
+                @seek="seekVideo"
+              />
               <MarkdownContent :content="sidebar.content" @click="seekEvidence" />
               <details
                 v-if="sidebar.plan?.tasks?.length || traceStages.length"
@@ -490,6 +497,7 @@ import { useAudioDownload } from './useAudioDownload.js'
 import { formatBytes } from './chunkUpload.js'
 import UploadPanel from './components/UploadPanel.vue'
 import AgentDiagnostics from './components/AgentDiagnostics.vue'
+import EvidenceReview from './components/EvidenceReview.vue'
 import { useVideoUpload } from './useVideoUpload.js'
 import AuthDialog from './components/AuthDialog.vue'
 import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
@@ -525,6 +533,12 @@ const visibleList = computed(() => {
   return list.value.filter((item) => item.filename?.toLocaleLowerCase().includes(query))
 })
 const currentUser = ref(null)
+const evidenceReviewScope = computed(() => {
+  const userId = currentUser.value?.id
+  const { mediaId, goal, analysisMode } = sidebar.value
+  if (userId == null || mediaId == null) return ''
+  return JSON.stringify([DEMO_MODE, userId, mediaId, goal, analysisMode])
+})
 const showAuthModal = ref(false)
 const authMode = ref('login')
 const authLoading = ref(false)
